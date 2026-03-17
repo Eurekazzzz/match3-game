@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宝石战争 —— Match-3 RPG</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 动态视差背景 -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- 帮助按钮（始终可见） -->
+  <button id="help-btn">?</button>
+
+  <!-- 帮助面板 -->
+  <div id="help-overlay" class="hidden">
+    <div id="help-panel">
+      <h2>特殊宝石指南</h2>
+      <p>消除时形成特定形状会生成特殊宝石。再次将特殊宝石参与任意消除即可触发效果！</p>
+
+      <h3>如何生成</h3>
+      <div class="gem-help-row">
+        <div class="gem-icon">━</div>
+        <div class="gem-desc">
+          <span class="gem-name">横向闪电</span><br>
+          4颗横向连消 → 生成。触发时清除整行。
+        </div>
+      </div>
+      <div class="gem-help-row">
+        <div class="gem-icon">┃</div>
+        <div class="gem-desc">
+          <span class="gem-name">纵向闪电</span><br>
+          4颗纵向连消 → 生成。触发时清除整列。
+        </div>
+      </div>
+      <div class="gem-help-row">
+        <div class="gem-icon">✦</div>
+        <div class="gem-desc">
+          <span class="gem-name">炸弹宝石</span><br>
+          T形或L形连消 → 生成。触发时清除周围3×3区域。
+        </div>
+      </div>
+      <div class="gem-help-row">
+        <div class="gem-icon" style="background:linear-gradient(135deg,#e63946,#e9c46a,#2a9d8f,#9b5de5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">◆</div>
+        <div class="gem-desc">
+          <span class="gem-name">全色炸弹</span><br>
+          5颗连消 → 生成。触发时清除棋盘上所有同色宝石。
+        </div>
+      </div>
+
+      <h3>如何使用</h3>
+      <p>特殊宝石出现在棋盘上后，像普通宝石一样将它参与到任意3连以上的消除中，就会自动触发特殊效果。</p>
+      <p>例如：将一颗"横向闪电"与相邻的同色宝石交换形成3连，消除时就会额外清除整行。</p>
+
+      <h3>连击加成</h3>
+      <p>每次消除后，新宝石落下如果再次形成消除，就产生连击(Combo)。连击数越高，法力加成越大！</p>
+
+      <h3>骷髅石</h3>
+      <p>消除灰色骷髅石会直接对敌人造成伤害，但不提供法力值。</p>
+
+      <button id="help-close-btn">关 闭</button>
+    </div>
+  </div>
+
+  <!-- ===== 主菜单 ===== -->
+  <div id="menu-ui">
+    <h1>宝石战争</h1>
+    <div id="hero-select-label">选择职业</div>
+    <div id="hero-select-grid"></div>
+    <label for="level-select">选择关卡</label>
+    <select id="level-select"></select>
+    <button id="start-btn">开始战斗</button>
+  </div>
+
+  <!-- ===== 战斗界面 ===== -->
+  <div id="battle-ui" class="hidden">
+    <div id="top-bar">
+      <div id="hero-info">
+        <span id="hero-name"></span>
+        <div id="hero-hp-bar-bg"><div id="hero-hp-bar"></div></div>
+        <span id="hero-hp"></span>
+      </div>
+      <div id="mana-display"></div>
+      <div id="combo-display"></div>
+      <div id="turn-display">回合 0</div>
+    </div>
+    <div id="left-panel">
+      <h3>技能</h3>
+      <div id="skill-list"></div>
+    </div>
+    <div id="board-area">
+      <canvas id="board-canvas"></canvas>
+    </div>
+    <div id="right-panel">
+      <div id="enemy-panel"></div>
+      <div id="log-panel"></div>
+    </div>
+  </div>
+
+  <!-- ===== 结果画面 ===== -->
+  <div id="result-ui" class="hidden">
+    <div id="result-title"></div>
+    <div id="result-score"></div>
+    <button id="restart-btn">返回菜单</button>
+  </div>
+
+  <!-- 配置表 -->
+  <script src="js/config/gems.js"></script>
+  <script src="js/config/heroes.js"></script>
+  <script src="js/config/enemies.js"></script>
+  <script src="js/config/levels.js"></script>
+  <!-- 核心逻辑 -->
+  <script src="js/core/board.js"></script>
+  <script src="js/core/matcher.js"></script>
+  <script src="js/core/gravity.js"></script>
+  <!-- 战斗系统 -->
+  <script src="js/battle/hero.js"></script>
+  <script src="js/battle/enemy-instance.js"></script>
+  <script src="js/battle/battle.js"></script>
+  <!-- UI 层 -->
+  <script src="js/ui/sprites.js"></script>
+  <script src="js/ui/sound.js"></script>
+  <script src="js/ui/background.js"></script>
+  <script src="js/ui/renderer.js"></script>
+  <script src="js/ui/animator.js"></script>
+  <script src="js/ui/input.js"></script>
+  <!-- 游戏控制器 & 入口 -->
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
